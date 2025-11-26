@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reality Čechy | AI odhad ceny</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="version-badge">v0.3.3</div>
+    <a href="/debug.html" class="debug-link" target="_blank">🔍 Debug</a>
+    <a href="/api-keys.html" class="debug-link" style="right: 12rem;" target="_blank">🔑 API Klíče</a>
+    <main class="page">
+      <section class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">AI odhad nemovitosti do 2 minut</p>
+          <h1>Kolik má vaše nemovitost skutečně hodnotu?</h1>
+          <p class="lead">
+            Porovnáme aktuální nabídky, katastrální data a lokální tržní signály.
+            Výsledek zobrazíme až po ověření e-mailu, takže získáte plnohodnotný report
+            a my kvalifikovaný lead.
+          </p>
+          <ul class="selling-points">
+            <li>Adresy s automatickým doplněním</li>
+            <li>Katastrální výměra z ČÚZK API (mock)</li>
+            <li>Ověření kontaktu pomocí PINu</li>
+          </ul>
+        </div>
+        <div class="hero__form">
+          <div class="form-card">
+            <div class="form-card__header">
+              <h2>Odhad zdarma</h2>
+              <p class="muted">Vyplňte parametry a ověřte e-mail.</p>
+            </div>
+            <div class="stepper" id="stepper">
+              <button data-step="1" class="is-active">1. Nemovitost</button>
+              <button data-step="2">2. Kontakt</button>
+              <button data-step="3">3. Ověření</button>
+              <button data-step="4">4. Výsledek</button>
+            </div>
+            <form id="valuation-form">
+              <div class="step" data-step="1"></div>
+              <div class="step" data-step="2" hidden></div>
+              <div class="step" data-step="3" hidden></div>
+              <div class="step" data-step="4" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <template id="step1-template">
+      <label>
+        Ulice a číslo popisné
+        <div style="position: relative;">
+          <input type="text" name="street" autocomplete="off" placeholder="např. Vodičkova 33" required />
+          <div class="suggestions" hidden></div>
+        </div>
+      </label>
+      <label>
+        Město
+        <input type="text" name="city" autocomplete="off" placeholder="např. Praha" required />
+      </label>
+      <label>
+        PSČ
+        <input type="text" name="postalCode" autocomplete="off" placeholder="např. 11000" pattern="[0-9]{5}" maxlength="5" />
+      </label>
+      <label>
+        Typ nemovitosti
+        <select name="type" required>
+          <option value="">Vyberte</option>
+          <option value="apartment">Byt</option>
+          <option value="house">Dům</option>
+          <option value="cottage">Chata/Chalupa</option>
+        </select>
+      </label>
+      <label>
+        Podlahová plocha (m²)
+        <input type="number" name="floorArea" min="10" max="800" required />
+      </label>
+      <label>
+        Počet místností
+        <input type="number" name="rooms" min="1" max="15" required />
+      </label>
+      <label>
+        Stav
+        <select name="condition" required>
+          <option value="">Vyberte</option>
+          <option value="new">Novostavba</option>
+          <option value="renovated">Po rekonstrukci</option>
+          <option value="standard">Standardní stav</option>
+          <option value="to_renovate">Před rekonstrukcí</option>
+        </select>
+      </label>
+      <label>
+        Rok výstavby
+        <input type="number" name="yearBuilt" min="1900" max="2025" />
+      </label>
+      <label>
+        Parkování
+        <select name="parking">
+          <option value="none">Není</option>
+          <option value="shared">Veřejné</option>
+          <option value="private">Vlastní stání</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="button" data-action="next">Pokračovat</button>
+      </div>
+    </template>
+    <template id="step2-template">
+      <label>
+        Jméno a příjmení
+        <input type="text" name="fullName" required />
+      </label>
+      <label>
+        E-mail
+        <input type="email" name="email" required />
+      </label>
+      <label>
+        Telefon
+        <input type="tel" name="phone" required />
+      </label>
+      <div class="actions">
+        <button type="button" data-action="back">Zpět</button>
+        <button type="button" data-action="submit-lead">Získat kód</button>
+      </div>
+      <p class="muted small">Odesláním souhlasíte se zpracováním osobních údajů.</p>
+    </template>
+    <template id="step3-template">
+      <p>Zadejte PIN kód pro odemčení odhadu ceny.</p>
+      <label>
+        PIN
+        <input type="text" name="pin" pattern="[0-9]{6}" maxlength="6" required />
+      </label>
+      <div class="actions">
+        <button type="button" data-action="back">Zpět</button>
+        <button type="button" data-action="verify">Ověřit</button>
+      </div>
+      <p class="muted small" id="dev-pin"></p>
+    </template>
+    <template id="step4-template">
+      <div class="estimate-card">
+        <h3>Odhadovaná tržní hodnota</h3>
+        <p class="estimate" id="estimate-value">—</p>
+        <p class="muted" id="estimate-subtitle"></p>
+        <dl id="estimate-breakdown"></dl>
+      </div>
+      <div class="actions">
+        <button type="button" data-action="restart">Nový odhad</button>
+      </div>
+    </template>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

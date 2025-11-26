@@ -1,0 +1,38 @@
+╔══════════════════════════════════════════════════════════════╗
+║  REALITY ČECHY - AI ODHAD NEMOVITOSTÍ - PROTOTYP            ║
+╚══════════════════════════════════════════════════════════════╝
+
+🚀 RYCHLÝ START:
+
+1. Otevřete terminál
+2. Zadejte:
+   cd "/Users/simonzacpal/Library/Mobile Documents/com~apple~CloudDocs/DŮLEŽITÉ/PRACE/realitycechy/prototype"
+   npm run dev
+
+3. Otevřete prohlížeč: http://localhost:4000
+
+4. Vyplňte formulář:
+   - Krok 1: Zadejte adresu (zkuste "Vodičkova" nebo "Praha")
+   - Krok 2: Zadejte kontakt (jméno, e-mail, telefon)
+   - Krok 3: Zadejte PIN (zobrazí se v terminálu a na obrazovce)
+   - Krok 4: Uvidíte odhad ceny
+
+📚 DOKUMENTACE:
+
+- NAVOD.md          → Podrobný návod krok za krokem
+- README.md         → Kompletní dokumentace
+- docs/ARCHITECTURE.md → Technické detaily
+- docs/API-PRIKLADY.md → Příklady API volání
+
+💡 TIPY:
+
+- Testovací adresy: "Vodičkova", "Brno", "Ostrava", "Plzeň", "Liberec"
+- PIN kód se zobrazí v terminálu po kliknutí na "Získat kód"
+- Všechna data jsou v paměti - po ukončení serveru se smažou
+
+🛑 UKONČENÍ:
+
+Stiskněte Ctrl+C v terminálu
+
+═══════════════════════════════════════════════════════════════
+

@@ -1,0 +1,11 @@
+{
+  "name": "ai-valuation-prototype",
+  "version": "0.3.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_ENV=development DEBUG=true node server.js",
+    "start": "node server.js",
+    "dev:debug": "NODE_ENV=development DEBUG=true node server.js"
+  }
+}

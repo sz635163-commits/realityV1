@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Klíče - Reality Čechy</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .api-keys-page {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 2rem;
+      }
+      .api-key-form {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+      }
+      .api-key-form h2 {
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+      }
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      .form-group input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+        background: var(--bg);
+        color: var(--text-primary);
+      }
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+      }
+      .form-group .help-text {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+      }
+      .form-group .status {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-top: 0.5rem;
+      }
+      .status.valid {
+        background: #10b981;
+        color: white;
+      }
+      .status.invalid {
+        background: #ef4444;
+        color: white;
+      }
+      .status.not-set {
+        background: #64748b;
+        color: white;
+      }
+      .save-button {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        width: 100%;
+      }
+      .save-button:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-lg);
+      }
+      .save-button:active {
+        transform: translateY(0);
+      }
+      .save-button:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .success-message {
+        background: #10b981;
+        color: white;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        display: none;
+      }
+      .error-message {
+        background: #ef4444;
+        color: white;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        display: none;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 2rem;
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .back-link:hover {
+        text-decoration: underline;
+      }
+      .info-box {
+        background: #e0f2fe;
+        border: 1px solid #0ea5e9;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin-bottom: 2rem;
+        color: #0c4a6e;
+      }
+      .info-box h3 {
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+      }
+      .info-box ul {
+        margin: 0.5rem 0;
+        padding-left: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="api-keys-page">
+      <a href="/" class="back-link">← Zpět na hlavní stránku</a>
+      
+      <h1>🔑 Nastavení API Klíčů</h1>
+      
+      <div class="info-box">
+        <h3>ℹ️ Informace</h3>
+        <p>Zde můžete nastavit API klíče pro různé služby. Klíče se ukládají do session a používají se při volání API.</p>
+        <ul>
+          <li>Klíče se ukládají pouze do session (do zavření prohlížeče)</li>
+          <li>Pro trvalé uložení použijte soubor <code>.env</code></li>
+          <li>Klíče nejsou odesílány na server, pokud je neuložíte</li>
+        </ul>
+      </div>
+
+      <div class="success-message" id="successMessage">
+        ✅ API klíče byly úspěšně uloženy!
+      </div>
+
+      <div class="error-message" id="errorMessage">
+        ❌ Chyba při ukládání API klíčů
+      </div>
+
+      <form class="api-key-form" id="apiKeysForm">
+        <h2>Mapy.com API</h2>
+        <div class="form-group">
+          <label for="mapyApiKey">API Klíč</label>
+          <input 
+            type="text" 
+            id="mapyApiKey" 
+            name="mapyApiKey" 
+            placeholder="E18Bx2p-l1rHlDKcYTSH4KA74iWnW9SE9c3watfN77c"
+            autocomplete="off"
+          />
+          <div class="help-text">API klíč pro Mapy.com geokódování a autocomplete</div>
+          <div class="status not-set" id="mapyStatus">Nenastaveno</div>
+        </div>
+
+        <h2>ČÚZK Katastr Nemovitostí API</h2>
+        <div class="form-group">
+          <label for="katastrApiKey">API Klíč</label>
+          <input 
+            type="text" 
+            id="katastrApiKey" 
+            name="katastrApiKey" 
+            placeholder="8Q46SDkW57vFqFiwHTdrlZOimAHJ7Q"
+            autocomplete="off"
+          />
+          <div class="help-text">API klíč pro vyhledávání parcel a výměr v katastru nemovitostí</div>
+          <div class="status not-set" id="katastrStatus">Nenastaveno</div>
+        </div>
+
+        <h2>Claude AI API</h2>
+        <div class="form-group">
+          <label for="claudeApiKey">API Klíč</label>
+          <input 
+            type="text" 
+            id="claudeApiKey" 
+            name="claudeApiKey" 
+            placeholder="sk-ant-api03-..."
+            autocomplete="off"
+          />
+          <div class="help-text">API klíč pro Claude AI odhad ceny nemovitosti</div>
+          <div class="status not-set" id="claudeStatus">Nenastaveno</div>
+        </div>
+
+        <button type="submit" class="save-button" id="saveButton">
+          💾 Uložit API Klíče
+        </button>
+      </form>
+    </div>
+
+    <script>
+      // Načtení uložených klíčů při načtení stránky
+      function loadApiKeys() {
+        const mapyKey = localStorage.getItem('api_key_mapy') || '';
+        const katastrKey = localStorage.getItem('api_key_katastr') || '';
+        const claudeKey = localStorage.getItem('api_key_claude') || '';
+
+        document.getElementById('mapyApiKey').value = mapyKey;
+        document.getElementById('katastrApiKey').value = katastrKey;
+        document.getElementById('claudeApiKey').value = claudeKey;
+
+        updateStatus('mapy', mapyKey);
+        updateStatus('katastr', katastrKey);
+        updateStatus('claude', claudeKey);
+      }
+
+      // Aktualizace statusu klíče
+      function updateStatus(type, key) {
+        const statusEl = document.getElementById(`${type}Status`);
+        if (!key || key.trim() === '') {
+          statusEl.textContent = 'Nenastaveno';
+          statusEl.className = 'status not-set';
+        } else if (key.length < 10) {
+          statusEl.textContent = 'Neplatný (příliš krátký)';
+          statusEl.className = 'status invalid';
+        } else {
+          statusEl.textContent = '✓ Nastaveno';
+          statusEl.className = 'status valid';
+        }
+      }
+
+      // Sledování změn v polích
+      document.getElementById('mapyApiKey').addEventListener('input', (e) => {
+        updateStatus('mapy', e.target.value);
+      });
+
+      document.getElementById('katastrApiKey').addEventListener('input', (e) => {
+        updateStatus('katastr', e.target.value);
+      });
+
+      document.getElementById('claudeApiKey').addEventListener('input', (e) => {
+        updateStatus('claude', e.target.value);
+      });
+
+      // Odeslání formuláře
+      document.getElementById('apiKeysForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const mapyKey = document.getElementById('mapyApiKey').value.trim();
+        const katastrKey = document.getElementById('katastrApiKey').value.trim();
+        const claudeKey = document.getElementById('claudeApiKey').value.trim();
+
+        // Uložení do localStorage
+        if (mapyKey) {
+          localStorage.setItem('api_key_mapy', mapyKey);
+        } else {
+          localStorage.removeItem('api_key_mapy');
+        }
+
+        if (katastrKey) {
+          localStorage.setItem('api_key_katastr', katastrKey);
+        } else {
+          localStorage.removeItem('api_key_katastr');
+        }
+
+        if (claudeKey) {
+          localStorage.setItem('api_key_claude', claudeKey);
+        } else {
+          localStorage.removeItem('api_key_claude');
+        }
+
+        // Odeslání na server pro použití v session
+        try {
+          const response = await fetch('/api/set-api-keys', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              mapy: mapyKey || null,
+              katastr: katastrKey || null,
+              claude: claudeKey || null,
+            }),
+          });
+
+          if (response.ok) {
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Skryjeme zprávu po 3 sekundách
+            setTimeout(() => {
+              document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+          } else {
+            throw new Error('Server error');
+          }
+        } catch (error) {
+          document.getElementById('errorMessage').style.display = 'block';
+          document.getElementById('successMessage').style.display = 'none';
+          
+          setTimeout(() => {
+            document.getElementById('errorMessage').style.display = 'none';
+          }, 3000);
+        }
+
+        // Aktualizace statusů
+        updateStatus('mapy', mapyKey);
+        updateStatus('katastr', katastrKey);
+        updateStatus('claude', claudeKey);
+      });
+
+      // Načtení při načtení stránky
+      loadApiKeys();
+    </script>
+  </body>
+</html>
+
